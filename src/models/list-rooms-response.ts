@@ -1,0 +1,20 @@
+import * as s from "../core/validation/index.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { roomSummarySchema, type RoomSummary } from "./room-summary.js";
+
+export type ListRoomsResponse = {
+  /** List of the matching rooms (summary information only). */
+  rooms: RoomSummary[];
+  /** If there are more rooms than maxResults, use nextToken in the request to get the next set. */
+  nextToken?: string;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
+};
+
+export const listRoomsResponseSchema: Schema<ListRoomsResponse> = s.object<ListRoomsResponse>(
+  {
+    rooms: s.array(s.lazy(() => roomSummarySchema)),
+    nextToken: s.optional(s.string()),
+  },
+  { additionalProperties: s.json() },
+);
